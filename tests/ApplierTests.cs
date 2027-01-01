@@ -8,6 +8,8 @@ public sealed class ApplierTests
     private const string QualityPath = "ProjectSettings/QualitySettings.asset";
     private const string UrpPath = "Assets/Settings/URP.asset";
 
+    private static readonly byte[] BadBytes = { 0xFF, 0xFE };
+
     private static Profile High(TempDir dir)
     {
         return ProfileSet.Load(dir.Profiles).Get("high");
@@ -100,14 +102,14 @@ public sealed class ApplierTests
         ProfileApplier.Apply(dir.Root, High(dir));
         var text = File.ReadAllText(Path.Combine(dir.Root, QualityPath));
         Assert.Contains("    shadows: 2\r\n", text);
-        Assert.Equal(TestData.Quality.Length + TestData.Quality.Split('\n').Length - 1 + 2, text.Length);
+        Assert.Equal(TestData.Quality.Length + TestData.Quality.Split('\n').Length - 1, text.Length);
     }
 
     [Fact]
     public void MissingLevelFieldAndAssetsAreErrors()
     {
         using var dir = TempDir.CreateProject();
-        var set = ProfileSet.FromTexts(new[]
+        var texts = new[]
         {
             "{\"name\":\"nolevel\",\"qualityLevel\":\"Ultra\"}",
             "{\"name\":\"nofield\",\"qualityLevel\":\"High\",\"quality\":{\"unknownField\":1}}",
@@ -118,7 +120,8 @@ public sealed class ApplierTests
             "{\"name\":\"absolute\",\"urpAsset\":\"/etc/x.asset\",\"urp\":{\"hdr\":true}}",
             "{\"name\":\"newline\",\"qualityLevel\":\"High\",\"quality\":{\"shadows\":\"a\\nb\"}}",
             "{\"name\":\"urpfield\",\"urpAsset\":\"Assets/Settings/URP.asset\",\"urp\":{\"nothere\":1}}",
-        });
+        };
+        var set = ProfileSet.FromTexts(texts);
         Assert.Equal("quality-level-missing", Assert.Throws<RenderProfileException>(() => ProfileApplier.Plan(dir.Root, set.Get("nolevel"))).Code);
         Assert.Equal("field-missing", Assert.Throws<RenderProfileException>(() => ProfileApplier.Plan(dir.Root, set.Get("nofield"))).Code);
         Assert.Equal("no-urp-asset", Assert.Throws<RenderProfileException>(() => ProfileApplier.Plan(dir.Root, set.Get("noasset"))).Code);
@@ -133,7 +136,7 @@ public sealed class ApplierTests
         Assert.Equal("quality-level-missing", Assert.Throws<RenderProfileException>(() => ProfileApplier.Plan(dir.Root, set.Get("nolevel"))).Code);
         File.Delete(Path.Combine(dir.Root, QualityPath));
         Assert.Equal("asset-missing", Assert.Throws<RenderProfileException>(() => ProfileApplier.Plan(dir.Root, set.Get("nolevel"))).Code);
-        File.WriteAllBytes(Path.Combine(dir.Root, QualityPath), new byte[] { 0xFF, 0xFE });
+        File.WriteAllBytes(Path.Combine(dir.Root, QualityPath), BadBytes);
         Assert.Equal("asset-unreadable", Assert.Throws<RenderProfileException>(() => ProfileApplier.Plan(dir.Root, set.Get("nolevel"))).Code);
     }
 

@@ -274,8 +274,8 @@ public static class ProfileApplier
     private static string ResolveInside(string root, string relative)
     {
         if (string.IsNullOrEmpty(relative)
-            || relative.IndexOf('\\') >= 0
-            || relative.IndexOf('\0') >= 0
+            || relative.Contains('\\')
+            || relative.Contains('\0')
             || Path.IsPathRooted(relative)
             || relative.Split('/').Contains(".."))
         {
@@ -462,7 +462,7 @@ public static class ProfileApplier
                 return Json.FormatNumber((double)value.Value);
             default:
                 var text = (string)value.Value;
-                if (text.IndexOf('\n') >= 0 || text.IndexOf('\r') >= 0)
+                if (text.Contains('\n') || text.Contains('\r'))
                 {
                     throw new RenderProfileException("invalid-value", "Value '" + value.Name + "' must not contain a line break.");
                 }

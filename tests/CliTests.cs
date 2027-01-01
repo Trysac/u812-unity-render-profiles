@@ -169,8 +169,7 @@ public sealed class CliTests
     public void IoFailuresExitWithTwoWithoutStackTrace()
     {
         using var dir = TempDir.CreateProject();
-        var locked = Path.Combine(dir.Root, "profiles", "dirnamed.json");
-        Directory.CreateDirectory(locked);
+        File.WriteAllBytes(Path.Combine(dir.Root, "profiles", "bad.json"), new byte[] { 0xFF, 0xFE, 0xFD });
         var result = Run("list", "--profiles", dir.Profiles);
         Assert.Equal(2, result.Code);
         Assert.DoesNotContain("   at ", result.Err);

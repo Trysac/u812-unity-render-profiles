@@ -5,6 +5,10 @@ namespace Trysac.UnityRenderProfiles.Tests;
 /// <summary>Tests of profile loading, inheritance and diff.</summary>
 public sealed class ProfileTests
 {
+    private static readonly string[] UnknownParent = { "{\"name\":\"x\",\"parent\":\"y\"}" };
+    private static readonly string[] Duplicates = { TestData.BaseProfile, TestData.BaseProfile };
+    private static readonly string[] OnlyNewTexts = { "{\"name\":\"p\"}", "{\"name\":\"q\",\"urp\":{\"x\":\"s\"}}" };
+
     private static ProfileSet Set()
     {
         return ProfileSet.FromTexts(new[] { TestData.BaseProfile, TestData.HighProfile, TestData.LowProfile });
@@ -51,8 +55,8 @@ public sealed class ProfileTests
     [Fact]
     public void RejectsBadSets()
     {
-        Assert.Equal("unknown-parent", Assert.Throws<RenderProfileException>(() => ProfileSet.FromTexts(new[] { "{\"name\":\"x\",\"parent\":\"y\"}" })).Code);
-        Assert.Equal("duplicate-profile", Assert.Throws<RenderProfileException>(() => ProfileSet.FromTexts(new[] { TestData.BaseProfile, TestData.BaseProfile })).Code);
+        Assert.Equal("unknown-parent", Assert.Throws<RenderProfileException>(() => ProfileSet.FromTexts(UnknownParent)).Code);
+        Assert.Equal("duplicate-profile", Assert.Throws<RenderProfileException>(() => ProfileSet.FromTexts(Duplicates)).Code);
         Assert.Equal("no-profiles", Assert.Throws<RenderProfileException>(() => ProfileSet.FromTexts(Array.Empty<string>())).Code);
     }
 
@@ -84,7 +88,7 @@ public sealed class ProfileTests
         Assert.Equal("150", distance.Old!.Display());
         Assert.Equal("20", distance.New!.Display());
         Assert.Empty(ProfileSet.Diff(set.Get("low"), set.Get("base")));
-        var onlyNew = ProfileSet.FromTexts(new[] { "{\"name\":\"p\"}", "{\"name\":\"q\",\"urp\":{\"x\":\"s\"}}" });
+        var onlyNew = ProfileSet.FromTexts(OnlyNewTexts);
         var change = Assert.Single(ProfileSet.Diff(onlyNew.Get("p"), onlyNew.Get("q")));
         Assert.Null(change.Old);
         Assert.Equal("s", change.New!.Display());

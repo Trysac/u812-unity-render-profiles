@@ -25,10 +25,14 @@ public static class Json
     /// <exception cref="RenderProfileException">The text is too large, too deep or not valid JSON.</exception>
     public static object? Parse(string text, int maxDepth = DefaultMaxDepth)
     {
+#if NET6_0_OR_GREATER
+        ArgumentNullException.ThrowIfNull(text);
+#else
         if (text is null)
         {
             throw new ArgumentNullException(nameof(text));
         }
+#endif
         if (text.Length > MaxTextLength)
         {
             throw new RenderProfileException("too-large", "JSON text exceeds the size limit.");
@@ -316,7 +320,7 @@ public static class Json
         private char ReadHex4()
         {
             if (_pos + 4 > _text.Length
-                || !int.TryParse(_text.Substring(_pos, 4), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var code))
+                || !int.TryParse(_text.AsSpan(_pos, 4), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var code))
             {
                 throw Fail("bad unicode escape");
             }
@@ -327,7 +331,7 @@ public static class Json
         private double ReadNumber()
         {
             var start = _pos;
-            while (_pos < _text.Length && "+-.eE0123456789".IndexOf(_text[_pos]) >= 0)
+            while (_pos < _text.Length && "+-.eE0123456789".Contains(_text[_pos]))
             {
                 _pos++;
             }

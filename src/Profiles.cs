@@ -427,7 +427,7 @@ internal static class Files
         }
         try
         {
-            return File.ReadAllText(path, Strict);
+            return Strict.GetString(File.ReadAllBytes(path));
         }
         catch (DecoderFallbackException)
         {
