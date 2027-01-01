@@ -2,25 +2,25 @@
 
 ## Objective
 
-Unity render profile package with inheritance, mapping onto Unity quality levels, list, diff, apply and revert, that records the active profile and its real values inside the built game
+Unity render profile package with inheritance, mapping onto Unity quality levels, list, diff, apply and revert, that records the active profile and its real values inside the built game.
 
 ## Scope
 
-- In scope: the public API documented in [README.md](../README.md), documented and tested.
-- Out of scope: anything that needs dependencies or I/O without an accepted ADR.
+- In scope: profile loading with inheritance, diff, apply and revert of Unity quality and URP values, the C2 `active-render-profile.v1` record with its canonical hash, and the check command.
+- Out of scope: choosing the best profile and automatic hardware detection.
 
 ## Timeline
 
-| Date | Event |
-|---|---|
+| Date | Event                                                 |
+| ---- | ----------------------------------------------------- |
 | 2027 | Repository created from the factory utility template. |
 
 ## Effort metrics
 
 Measured values only; a value that has not been measured stays "pending measurement".
 
-| Metric | Value |
-|---|---|
-| Tokens (input / output) | pending measurement |
-| Hours (human) | pending measurement |
-| Cost (USD) | pending measurement |
+| Metric                  | Value               |
+| ----------------------- | ------------------- |
+| Tokens (input / output) | 1345336 / 111813    |
+| Hours (human)           | pending measurement |
+| Cost (USD)              | 0.8796              |

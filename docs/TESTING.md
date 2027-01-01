@@ -3,34 +3,27 @@
 ## Running
 
 ```sh
-dotnet test Library.sln                # xUnit and FsCheck tests
-dotnet run --project scripts/Check --  # every gate, as CI and the factory run it
+dotnet test Library.sln
 ```
 
-## Policy
+## Test files
 
-- Line coverage of the library (measured by coverlet) must stay at or above 85 %; the gate fails
-  below it. Files that a source generator writes (`*.g.cs`, `*.generated.cs`) do not count.
-- Tests exercise the public API. They assert every observable effect: returned values, thrown
-  exceptions (`Assert.Throws`) and their messages.
-- Property tests (FsCheck `[Property]`) state invariants such as idempotence or round trips.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+Tests live in `tests/` in the namespace `Trysac.UnityRenderProfiles.Tests`. Each `*Tests.cs` file uses xUnit and starts with `using Xunit;`.
 
-## Tiers
+- `ProfileTests.cs`: profile loading, inheritance, cycle and unknown-parent refusal.
+- `ApplierTests.cs`: plan, apply with backups, and revert with sha256 verification.
+- `C2Tests.cs`: the canonical string with a non-ASCII name, the record schema keys and the hash.
+- `CliTests.cs`: the `list`, `diff`, `apply`, `revert` and `check` commands and their exit codes.
+- `RecorderTests.cs`: the runtime recorder reading the state again on each call.
+- `AcceptanceNamesTests.cs`: checks that the acceptance test names exist.
+- `TextTests.cs`, `TextPropertiesTests.cs`: JSON reader and writer, including a seeded randomized round-trip loop.
+- `TextPropertiesTests.cs`, `TestData.cs`: shared helpers and property-style checks.
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Mark the test class or method
-  with `[Trait("Category", "conformance")]`; the tests gate filters the trait out
-  (`Category!=conformance`) unless `scripts/Check` runs with `FABRICA_CI=1`, while the lint gate
-  always compiles it. The CI `conformance` job sets `FABRICA_CI=1` and runs the full suite. Tools
-  are installed by the optional `ci/conformance-setup.sh` (bash, CI only; verify every download
-  against a pinned SHA-256), and tests return early with a clear message when their tool is
-  missing.
+## Not covered
 
-## Layout
+The check script does not start Unity. The EditMode tests in `unity/Tests/Editor` run from the Unity Test Runner after adding `com.trysac.unity-render-profiles` to `testables` in the project manifest. The run of 2027-01-01 on Unity 6000.3.27f1 passed 4 of 4, and these steps were done by hand with a built Windows game:
 
-Tests live in `tests/` in the namespace `Trysac.UnityRenderProfiles.Tests`, one `*Tests.cs` class per
-area. Fixtures and golden files go in `tests/fixtures/` and are copied next to the test assembly
-(read them from `AppContext.BaseDirectory`).
+- Start at High: record and log line for `high`; `check --expected high` exits 0 and `--expected low` exits 1.
+- Change to Low while running: second log line and a new record for `low`.
+- No record: `check` exits 3.
+- `apply --apply` changed three lines in two real project files, and `revert` restored the same sha256.

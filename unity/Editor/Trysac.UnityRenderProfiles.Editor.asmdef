@@ -1,0 +1,18 @@
+{
+  "name": "Trysac.UnityRenderProfiles.Editor",
+  "rootNamespace": "Trysac.UnityRenderProfiles",
+  "references": [
+    "Trysac.UnityRenderProfiles"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

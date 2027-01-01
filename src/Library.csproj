@@ -15,10 +15,14 @@
     <RepositoryUrl>https://github.com/Trysac/u812-unity-render-profiles</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
+    <!-- Unity has no implicit usings, so the shared sources list theirs. -->
+    <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="../README.md" Pack="true" PackagePath="/" />
+    <!-- The Unity package owns these sources: one copy serves the tool and the game. -->
+    <Compile Include="../unity/Runtime/Core/**/*.cs;../unity/Editor/Core/**/*.cs" />
   </ItemGroup>
 
 </Project>
