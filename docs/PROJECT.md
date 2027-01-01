@@ -2,12 +2,12 @@
 
 ## Objective
 
-Unity render profile package with inheritance, mapping onto Unity quality levels, list, diff, apply and revert, that records the active profile and its real values inside the built game
+Unity render profile package with inheritance, mapping onto Unity quality levels, list, diff, apply and revert, that records the active profile and its real values inside the built game.
 
 ## Scope
 
-- In scope: the public API documented in [README.md](../README.md), documented and tested.
-- Out of scope: anything that needs dependencies or I/O without an accepted ADR.
+- In scope: profile loading with inheritance, diff, apply and revert of Unity quality and URP values, the C2 `active-render-profile.v1` record with its canonical hash, and the check command.
+- Out of scope: choosing the best profile and automatic hardware detection.
 
 ## Timeline
 
