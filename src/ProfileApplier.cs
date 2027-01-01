@@ -448,7 +448,7 @@ public static class ProfileApplier
         {
             return;
         }
-        var ending = lines[index].EndsWith("\r", StringComparison.Ordinal) ? "\r" : string.Empty;
+        var ending = lines[index].EndsWith('\r') ? "\r" : string.Empty;
         edits.Add(new PlannedEdit(path, index, indent + key + ": " + newText + ending, new AssetChange(path, value.Name, oldText, newText)));
     }
 
