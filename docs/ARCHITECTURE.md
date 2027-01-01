@@ -1,6 +1,6 @@
 # Architecture
 
-A C# library (namespace `Trysac.UnityRenderProfiles`) with no UnityEngine reference. Unity loads it, so the code avoids APIs that exist only in newer .NET. It was built and tested as `net10.0`; a `netstandard2.1` build was not run.
+One set of sources serves the command and the Unity package (namespace `Trysac.UnityRenderProfiles`). The core lives in `unity/Runtime/Core` and `unity/Editor/Core` and has no UnityEngine reference; `src/Library.csproj` compiles those same files for `net10.0` and adds the command logic. Unity compiles them from source. See [ADR 0003](decisions/0003-one-source-for-command-and-unity-package.md).
 
 ## Parts
 
@@ -34,6 +34,10 @@ The keys are `name`, `engine`, `platform`, `values`, `values_sha256`, `applied_a
 
 Exit 0 pass, 1 `profile-mismatch`, 2 usage or configuration, 3 `not_measured` (no record, an empty record, or a value missing from it; this wins over a mismatch).
 
-## Not included
+## Unity side
 
-The Unity package (`unity/`) and a separate console project are not part of this library. The `IRenderStateSource` interface is the integration point for a Unity-side reader. The tool was not tested inside Unity.
+- `unity/Runtime/LiveRenderState.cs` reads the live `QualitySettings` and the active URP asset.
+- `unity/Runtime/RenderProfileRecorder.cs` writes the record and one log line when the game starts and again when the quality level changes.
+- `unity/Editor/RenderProfilesMenu.cs` adds `Tools/Render Profiles`.
+
+Post-processing belongs to each camera in URP, so it is recorded but cannot be applied from a profile. HDRP is not supported.

@@ -1,0 +1,11 @@
+{
+  "name": "com.trysac.unity-render-profiles",
+  "version": "0.1.0",
+  "displayName": "Unity Render Profiles",
+  "description": "Records the render profile a build really runs, with values read from Unity at start and after every quality level change.",
+  "unity": "6000.3",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.3.0"
+  }
+}

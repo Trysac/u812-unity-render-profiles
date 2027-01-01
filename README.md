@@ -1,6 +1,6 @@
 # unity-render-profiles
 
-> **Status: L1. This tool has not been tested inside Unity.** The core runs under `dotnet test` only. The real build test is not done until it has run in a Unity test project.
+> **Status: tested in Unity.** On 2027-01-01 the package ran in a generated Unity 6000.3.27f1 project with URP 17.3.0 on Windows: 4 of 4 EditMode tests passed, and a built game wrote its record at start and again after a quality level change. Other Unity versions, other platforms and HDRP were not tested.
 
 Render profiles for Unity with inheritance, a mapping onto existing quality levels, list, diff, apply and revert, and a C2 record (`active-render-profile.v1`) of the values a build really runs.
 
@@ -8,11 +8,16 @@ Unity Quality settings already hold levels per platform and per build profile. P
 
 ## Install
 
-From this repository until a package is published:
+The command (needs the .NET 10 SDK):
 
 ```
-dotnet add reference path/to/src/Library.csproj
+dotnet build cli/Cli.csproj -c Release
+cli/bin/Release/net10.0/unity-render-profiles list --profiles path/to/profiles
 ```
+
+The Unity package: in Package Manager choose *Install package from disk* and select `unity/package.json`. See [unity/README.md](unity/README.md) for where the profiles go and what the built game writes.
+
+The library alone: `dotnet add reference path/to/src/Library.csproj`.
 
 ## Usage
 
@@ -41,7 +46,7 @@ revert --root PROJECT
 check --profiles DIR --expected NAME --record FILE
 ```
 
-The commands are implemented by `Trysac.UnityRenderProfiles.Cli.Run(args, stdout, stderr)`.
+The `unity-render-profiles` executable in `cli/` runs them through `Trysac.UnityRenderProfiles.Cli.Run(args, stdout, stderr)`.
 
 ## Errors and limits
 

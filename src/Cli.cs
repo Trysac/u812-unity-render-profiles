@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
 namespace Trysac.UnityRenderProfiles;
 
 /// <summary>Command line front end: list, diff, apply, revert and check. Exit codes: 0 pass, 1 findings, 2 usage or configuration, 3 not measured.</summary>

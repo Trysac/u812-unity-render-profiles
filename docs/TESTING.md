@@ -21,4 +21,9 @@ Tests live in `tests/` in the namespace `Trysac.UnityRenderProfiles.Tests`. Each
 
 ## Not covered
 
-There are no tests inside Unity. The `netstandard2.1` build is not compiled by the test run.
+The check script does not start Unity. The EditMode tests in `unity/Tests/Editor` run from the Unity Test Runner after adding `com.trysac.unity-render-profiles` to `testables` in the project manifest. The run of 2027-01-01 on Unity 6000.3.27f1 passed 4 of 4, and these steps were done by hand with a built Windows game:
+
+- Start at High: record and log line for `high`; `check --expected high` exits 0 and `--expected low` exits 1.
+- Change to Low while running: second log line and a new record for `low`.
+- No record: `check` exits 3.
+- `apply --apply` changed three lines in two real project files, and `revert` restored the same sha256.

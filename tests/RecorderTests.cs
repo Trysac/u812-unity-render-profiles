@@ -41,7 +41,7 @@ public sealed class RecorderTests
         var source = new FakeSource { Current = Live(set, "low", "Low") };
         var log = new List<string>();
         var recorder = new RuntimeRecorder(set, source, () => Now, dir.Root, log.Add);
-        Assert.Equal("base", recorder.Record().Name);
+        Assert.Equal("low", recorder.Record().Name);
         source.Current = Live(set, "high", "High");
         Assert.Equal("high", recorder.Record().Name);
         Assert.Equal(2, log.Count);
@@ -63,6 +63,19 @@ public sealed class RecorderTests
         Assert.Contains("hdr=null", log[0]);
         source.Current = new RenderSnapshot("Other", "p", values);
         Assert.Equal("unmatched", new RuntimeRecorder(set, source, () => Now, dir.Root, log.Add).Record().Name);
+    }
+
+    [Fact]
+    public void AssetSpellingAndFlagFormDoNotChangeTheMatch()
+    {
+        using var dir = TempDir.CreateProject();
+        var set = ProfileSet.FromTexts(["""{"name":"p","qualityLevel":"High","urpAsset":"Assets/A.asset","urp":{"m_SupportsHDR":1,"m_Unknown":2}}""", """{"name":"q","qualityLevel":"High","urpAsset":"Assets/A.asset","urp":{"m_SupportsHDR":1}}"""]);
+        var live = new RenderSnapshot("High", "WindowsPlayer", [new ProfileValue("urp.hdr", true), new ProfileValue("quality.shadows", 2), new ProfileValue("urp.m_MainLightShadowsSupported", false)]);
+        var log = new List<string>();
+        var recorder = new RuntimeRecorder(set, new FakeSource { Current = live }, () => Now, dir.Root, log.Add);
+        Assert.Equal("q", recorder.Record().Name);
+        Assert.Contains(" shadows=false ", log[0]);
+        Assert.Equal("urp.m_Unknown", Assert.Single(recorder.Unmeasured(live)));
     }
 
     [Fact]
