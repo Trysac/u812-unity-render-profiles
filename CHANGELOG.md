@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added render profiles with inheritance and cycle detection, list, diff, apply and revert with sha256 backups, the C2 active-render-profile.v1 record with a canonical hash, a runtime recorder and a `check` command.
 - Initial project structure from the factory utility template.
