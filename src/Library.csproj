@@ -1,0 +1,24 @@
+<!-- Factory-owned file: agents must not edit it. Dependencies are added by the factory
+     (its scripts/AddDependency tool) at exact versions; shared settings live in
+     Directory.Build.props. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Trysac.UnityRenderProfiles</AssemblyName>
+    <RootNamespace>Trysac.UnityRenderProfiles</RootNamespace>
+    <PackageId>Trysac.UnityRenderProfiles</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Unity render profile package with inheritance, mapping onto Unity quality levels, list, diff, apply and revert, that records the active profile and its real values inside the built game</Description>
+    <Authors>Miguel Gomez</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Trysac/u812-unity-render-profiles</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Trysac/u812-unity-render-profiles</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>
