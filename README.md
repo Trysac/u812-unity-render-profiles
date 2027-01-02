@@ -1,6 +1,6 @@
 # unity-render-profiles
 
-> **Status: tested in Unity.** On 2027-01-01 the package ran in a generated Unity 6000.3.27f1 project with URP 17.3.0 on Windows: 4 of 4 EditMode tests passed, and a built game wrote its record at start and again after a quality level change. Other Unity versions, other platforms and HDRP were not tested.
+> **Level: L2.** Tested on 2027-01-01 with Unity 6000.3.27f1 with URP 17.3.0, on Windows. In a generated project 4 of 4 EditMode tests passed, and a built game wrote its record at start and again after a quality level change. Other Unity versions, other platforms and HDRP were not tested. CI does not run the engine. Cases, results and limits: [evidence/2027-01-01](evidence/2027-01-01/README.md).
 
 Render profiles for Unity with inheritance, a mapping onto existing quality levels, list, diff, apply and revert, and a C2 record (`active-render-profile.v1`) of the values a build really runs.
 
